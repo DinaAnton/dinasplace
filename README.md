@@ -4,7 +4,7 @@
 
 Everything here is plain HTML, CSS and JavaScript. There is no framework and no build step, so it runs on any static host (I use Vercel).
 
-> 🌐 \*\*Live site:\*\* \_add the address here once it is online\_
+> 🌐 https://dinasplace.vercel.app/
 > 💌 \*\*Say hello:\*\* use the mailbox in the yard (a contact form), or find me on the social links below.
 
 \---
