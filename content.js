@@ -140,7 +140,7 @@ window.SITE = {
       desc: "This interactive 2D cottage portfolio, with a day/night attic, hand-drawn scenes and a few cozy surprises.",
       image: "images/yard-default.webp",
       gallery: { images: ["images/dinas-place-tour.webp"], videos: [{ src: "media/dinas-place-tour.mp4", sound: true }] },   // sound: true = keeps its lo-fi music
-      live: "self"                               // "self" = this website's own address, opens in a new tab. >>> AFTER VERCEL: nothing to change here, just fill in siteUrl (it works even without)
+      live: "https://dinasplace.vercel.app/"                               // "self" = this website's own address, opens in a new tab. >>> AFTER VERCEL: nothing to change here, just fill in siteUrl (it works even without)
     },
     {
       title: "Merry Little Christmas",
@@ -338,7 +338,7 @@ window.SITE = {
 
   /* ---------- SKETCHBOOK (easel in the attic) ---------- */
   sketches: [        // one picture from each project, with a link to it
-    { src: "images/yard-default.webp", caption: "Dina's Place", url: "self" },
+    { src: "images/yard-default.webp", caption: "Dina's Place", url: "https://dinasplace.vercel.app/" },
     { src: "images/projects/merry-christmas-1.webp", caption: "Merry Little Christmas", url: "https://merry-little-christmas-sage.vercel.app/" },
     { src: "images/projects/lofi-bonsai-1.webp", caption: "Cozy Lo-Fi Music App", url: "https://lofi-bonsai.vercel.app/" },
     { src: "images/projects/shy-painting-7.webp", caption: "The Shy Painting", url: "https://shy-painting.vercel.app/" },
