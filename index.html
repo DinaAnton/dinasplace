@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dina's Place</title>
+  <meta name="description" content="Dina's Place: a cozy interactive cottage portfolio. Knock on the door, climb the stairs and look around.">
+  <meta name="theme-color" content="#bae1c3">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="icons/favicon-16.png" type="image/png" sizes="16x16">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Dina's Place">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="preload" href="fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-view="boot" data-theme="night">
+
+  <!-- Opening screen shown until the first picture is ready -->
+  <div id="boot" role="status" aria-live="polite">
+    <img src="images/title-banner.webp" alt="Dina's Place" width="900" height="301">
+    <p>Opening the door…</p>
+  </div>
+
+  <!-- Scenes (yard, shop, attic) are built here by script.js -->
+  <main id="scenes"></main>
+
+  <!-- Full pages (about, projects, ideas, classic view) -->
+  <div id="pages"></div>
+
+  <!-- Always-on interface -->
+  <div class="hud" id="hud">
+    <a class="hud-title" href="#yard" aria-label="Dina's Place, back to the yard">
+      <img src="images/title-banner.webp" alt="Dina's Place. Click around to explore!" width="900" height="301">
+    </a>
+
+    <a class="hud-classic" href="#classic" aria-label="Classic view: plain list of all pages">
+      <img src="images/btn-classic.webp" alt="Classic View" width="440" height="168">
+    </a>
+
+    <nav class="hud-map" aria-label="Rooms">
+      <button type="button" data-go="yard"   aria-label="Yard"><img src="images/icon-yard.webp"   alt="" width="137" height="150"><span>Yard</span></button>
+      <button type="button" data-go="shop"   aria-label="Shop"><img src="images/icon-shop.webp"   alt="" width="163" height="150"><span>Shop</span></button>
+      <button type="button" data-go="studio" aria-label="Attic studio"><img src="images/icon-studio.webp" alt="" width="110" height="150"><span>Attic</span></button>
+    </nav>
+
+    <div class="hud-tools">
+      <button type="button" id="btn-install" class="btn-install" hidden aria-label="Install Dina's Place as an app" title="Install as an app"><img src="icons/icon-192.png" alt="" width="192" height="192"></button>
+      <button type="button" id="btn-motion" aria-pressed="true" aria-label="Animations: on" title="Animations on / off"><span aria-hidden="true">✦</span></button>
+      <button type="button" id="btn-music" hidden aria-pressed="false" aria-label="Lo-fi music" title="Lo-fi music on / off">
+        <img src="images/icon-headphones.webp" alt="" width="150" height="150">
+      </button>
+      <button type="button" id="btn-sound" aria-pressed="true" aria-label="Sound effects: on" title="Sound effects (bell, meow)">
+        <img src="images/sound-on.webp" alt="" width="200" height="161">
+      </button>
+      <button type="button" id="btn-theme" aria-label="Switch to night" title="Day / night">
+        <img src="images/icon-day.webp" alt="" width="180" height="178">
+      </button>
+    </div>
+
+    <div class="hud-pills" id="pills" aria-label="Things to click in this room"></div>
+  </div>
+
+  <!-- Small message bubble -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Hover label -->
+  <div id="tip" aria-hidden="true"></div>
+
+  <!-- Pop-up window -->
+  <div id="modal" class="modal" hidden>
+    <div class="frame" role="dialog" aria-modal="true" aria-labelledby="frame-title">
+      <img class="frame-img" src="images/window-frame.webp" alt="" width="1500" height="718">
+      <h2 class="frame-title" id="frame-title"></h2>
+      <button type="button" class="frame-min" aria-label="Close window (minimize)" title="Minimize"></button>
+      <button type="button" class="frame-max" aria-label="Make window bigger" aria-pressed="false" title="Maximize"></button>
+      <button type="button" class="frame-close" aria-label="Close window" title="Close"><span aria-hidden="true">×</span></button>
+      <div class="frame-body" id="frame-body" tabindex="-1"></div>
+    </div>
+  </div>
+
+  <!-- Footer shown in every view -->
+  <footer class="site-footer" id="footer">
+    <img class="footer-ribbon" src="images/footer-banner.webp" alt="Handcrafted with love and a little bit of magic by Dina, 2026" width="900" height="121">
+    <button type="button" class="badge-btn" id="badge-open" aria-label="Grab my button for your own website" title="Grab my button"><img class="footer-badge" src="images/badge-pixel.png" alt="Dina's Place button" width="352" height="124"></button>
+  </footer>
+
+  <!-- Hotspot editor (press H) -->
+  <div id="debugbar" hidden>
+    <strong>Hotspot editor</strong>
+    <span>Drag boxes to move. Drag the corner to resize.</span>
+    <button type="button" id="debug-copy">Copy positions</button>
+    <button type="button" id="debug-off">Close (H)</button>
+  </div>
+
+  <noscript>
+    <p style="position:fixed;inset:0;display:grid;place-items:center;background:#fdf6e3;color:#4a3525;font:20px sans-serif;text-align:center;padding:2rem">
+      Dina's Place needs JavaScript to open its door. Please turn it on and come back!
+    </p>
+  </noscript>
+
+  <script src="content.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
